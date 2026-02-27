@@ -1,0 +1,35 @@
+print("Welcome to your drug checker \n")
+drug_name = input("Write the names of the drugs you are on, separate each one with a comma for clarity: ")
+
+drugs = drug_name.split(", ")
+
+# Create a tracking dictionary - all start as not taken
+drug_status = {}
+for drug in drugs:
+    drug_status[drug] = False
+
+# Check-off loop
+print("\n--- Time to log your medications ---")
+for drug in drugs:
+    taken = input(f"Have you taken {drug}? (y/n): ").lower()
+    if taken == "y":
+        drug_status[drug] = True
+        print(f"✅ {drug} marked as taken!\n")
+    else:
+        print(f"❌ {drug} not yet taken. Remember to take it!\n")
+
+# Final summary
+print("--- Your Medication Report ---")
+all_taken = True
+for drug in drug_status:
+    if drug_status[drug]:
+        print(f"✅ {drug} - TAKEN")
+    else:
+        print(f"❌ {drug} - NOT TAKEN")
+        all_taken = False
+
+# Overall message
+if all_taken:
+    print("\n🎉 Great job! You've taken all your medications today!")
+else:
+    print("\n⚠️ You still have some medications to take. Please don't skip them!")
